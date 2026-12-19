@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="VELOR — Watches & Accessories">
+  <title>VELOR | إتمام الطلب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ambient ambient-a"></div>
+<div class="ambient ambient-b"></div>
+
+<main class="app-shell">
+  <header class="header">
+    <a class="brand" href="#">
+      <img src="assets/velor-logo.png" alt="VELOR">
+      <span>
+        <b>VELOR</b>
+        <small>WATCHES & ACCESSORIES</small>
+      </span>
+    </a>
+    <div class="secure-top"><span></span> طلب آمن</div>
+  </header>
+
+  <section class="hero">
+    <div class="watch-watermark">
+      <div class="watch-ring">
+        <i class="hand hour"></i>
+        <i class="hand minute"></i>
+        <i class="hand second"></i>
+        <i class="watch-center"></i>
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="eyebrow"><span></span> THE ART OF TIME</div>
+      <h1>إتمام طلب <em>ساعتك</em></h1>
+      <p>خطوة واحدة تفصلك عن أناقتك القادمة.</p>
+    </div>
+  </section>
+
+  <section class="order-card">
+    <div class="card-heading">
+      <div>
+        <span class="small-kicker">VELOR / CHECKOUT</span>
+        <h2>معلومات التوصيل</h2>
+      </div>
+      <div class="card-symbol">V.</div>
+    </div>
+
+    <p class="intro">يرجى إدخال معلوماتك بدقة حتى نتمكن من تأكيد طلبك.</p>
+
+    <form id="orderForm" autocomplete="on">
+      <div class="field-row">
+        <label class="field">
+          <span>الاسم <b>*</b></span>
+          <input name="firstName" type="text" placeholder="اسمك" required minlength="2" maxlength="40" autocomplete="given-name">
+        </label>
+        <label class="field">
+          <span>اللقب <b>*</b></span>
+          <input name="lastName" type="text" placeholder="لقبك" required minlength="2" maxlength="40" autocomplete="family-name">
+        </label>
+      </div>
+
+      <label class="field">
+        <span>رقم الهاتف <b>*</b></span>
+        <div class="phone-box">
+          <span class="country-code">+213</span>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="5 XX XX XX XX" required maxlength="14" autocomplete="tel-national">
+        </div>
+        <small class="hint">أدخل رقمك دون مفتاح الدولة، مثال: 0550000000</small>
+      </label>
+
+      <div class="field">
+        <span>الولاية <b>*</b></span>
+        <button class="wilaya-trigger" id="wilayaTrigger" type="button">
+          <span id="wilayaLabel">اختر ولاية التوصيل</span>
+          <span class="chevron">⌄</span>
+        </button>
+        <input type="hidden" name="wilaya" id="wilaya" required>
+      </div>
+
+      <div class="delivery-note">
+        <span class="note-icon">✧</span>
+        <span>توصيل مجاني مع علبة VELOR الفاخرة وضمان لمدة سنتين.</span>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" name="consent" required>
+        <span>أوافق على استخدام معلوماتي للتواصل معي بخصوص هذا الطلب.</span>
+      </label>
+
+      <button id="submitBtn" class="submit-btn" type="submit">
+        <span class="btn-label">تأكيد وإرسال الطلب</span>
+        <span class="btn-arrow">←</span>
+      </button>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <div class="card-bottom">
+      <span>🔒 تشفير آمن 100%</span>
+      <i></i>
+      <span>الدفع عند الاستلام</span>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>VELOR</span>
+    <small>TIMELESS DETAILS. DISTINCTIVE YOU.</small>
+  </footer>
+</main>
+
+<!-- نافذة اختيار الولاية -->
+<div class="sheet-overlay" id="wilayaOverlay">
+  <section class="wilaya-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div>
+        <span class="small-kicker">DELIVERY LOCATION</span>
+        <h3>اختر ولايتك</h3>
+      </div>
+      <button type="button" class="close-btn" id="closeWilaya">×</button>
+    </div>
+    <input id="wilayaSearch" class="search-input" type="search" placeholder="ابحث عن الولاية أو رقمها...">
+    <div id="wilayaList" class="wilaya-list"></div>
+  </section>
+</div>
+
+<!-- نافذة تأكيد الطلب -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <section class="confirm-card">
+    <div class="success-icon">✓</div>
+    <span class="small-kicker">VELOR / ORDER RECEIVED</span>
+    <h3>شكراً لثقتك بنا</h3>
+    <p class="confirm-text">تم إرسال طلبك، وسنتواصل معك لتأكيد معلومات التوصيل.</p>
+    <div class="order-details">
+      <div><span>رقم الطلب</span><b id="confirmOrder">—</b></div>
+      <div><span>الاسم</span><b id="confirmName">—</b></div>
+      <div><span>الهاتف</span><b id="confirmPhone">—</b></div>
+      <div><span>الولاية</span><b id="confirmWilaya">—</b></div>
+    </div>
+    <button type="button" id="copyOrder" class="copy-order">نسخ رقم الطلب</button>
+    <button type="button" id="closeConfirm" class="submit-btn">العودة إلى الموقع</button>
+  </section>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
